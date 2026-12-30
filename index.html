@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="WavAlign: Enhancing Intelligence and Expressiveness in Spoken Dialogue Models via Adaptive Hybrid Post-Training">
+  <meta name="keywords" content="WavAlign, Spoken Dialogue, Reinforcement Learning, Post-Training, Speech, Audio LLM">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WavAlign: Adaptive Hybrid Post-Training for Spoken Dialogue Models</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+
+  <style>
+    .section-title { margin-bottom: 30px; }
+    .overview-box { background-color: #fcfcfc; border-left: 5px solid #3273dc; padding: 20px; border-radius: 4px; margin-bottom: 20px; }
+    .image-caption { margin-top: 10px; color: #666; font-style: italic; }
+  </style>
+</head>
+<body>
+
+<!-- Hero / Title -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">WavAlign: Enhancing Intelligence and Expressiveness in Spoken Dialogue Models via Adaptive Hybrid Post-Training</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Yifu Chen<sup>1*</sup>,</span>
+            <span class="author-block">Shengpeng Ji<sup>1*</sup>,</span>
+            <span class="author-block">Qian Chen<sup>2*</sup>,</span>
+            <span class="author-block">Tianle Liang<sup>1</sup>,</span>
+            <span class="author-block">Yangzhuo Li<sup>1</sup>,</span>
+            <span class="author-block">Ziqing Wang<sup>3</sup>,</span>
+            <span class="author-block">Wen Wang<sup>2</sup>,</span>
+            <span class="author-block">Jingyu Lu<sup>1</sup>,</span>
+            <span class="author-block">Haoxiao Wang<sup>1</sup>,</span>
+            <span class="author-block">Xueyi Pu<sup>1</sup>,</span>
+            <span class="author-block">Fan Zhuo<sup>1</sup>,</span>
+            <span class="author-block">Zhou Zhao<sup>1†</sup></span>
+          </div>
+          <div class="is-size-6 publication-authors">
+            <span class="author-block"><sup>1</sup>Zhejiang University,</span>
+            <span class="author-block"><sup>2</sup>Alibaba Group,</span>
+            <span class="author-block"><sup>3</sup>Beijing University of Technology</span>
+          </div>
+          <div class="is-size-7 publication-authors" style="margin-top:5px;">
+            <span class="author-block"><sup>*</sup>Equal contribution, <sup>†</sup>Corresponding author</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="far fa-images"></i></span>
+                  <span>Data</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Motivation Figure -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <figure class="image">
+          <img src="./static/images/motivation.png" alt="Motivation and failure mode of unified RL" style="border-radius: 5px;">
+          <figcaption class="image-caption">Motivation and failure mode of unified RL for end-to-end spoken dialogue models. Applying a single preference objective to mixed text–speech outputs leads to cross-modal trade-offs, gradient imbalance, and reward dilution.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 section-title">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            End-to-end spoken dialogue models have garnered significant attention because they offer a higher potential ceiling in expressiveness and perceptual ability than cascaded systems. However, the intelligence and expressiveness of current open-source spoken dialogue models often remain below expectations. Motivated by the success of online reinforcement learning (RL) in other domains, one might attempt to directly apply preference optimization to spoken dialogue models, yet this transfer is non-trivial.
+          </p>
+          <p>
+            We analyze these obstacles from the perspectives of <strong>reward modeling</strong> and <strong>rollout sampling</strong>, focusing on how sparse preference supervision interacts with dense speech generation under shared-parameter updates. Based on the analysis, we propose a <strong>modality-aware adaptive post-training recipe</strong> that makes RL practical for spoken dialogue: it constrains preference updates to the semantic channel and improves acoustic behavior via explicit anchoring, while dynamically regulating their mixture from rollout statistics to avoid unreliable preference gradients.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Key Contributions -->
+<section class="section" style="background-color: #f5f5f5;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered section-title">Key Contributions</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="content has-text-centered">
+          <span class="icon is-large has-text-danger"><i class="fas fa-search fa-3x"></i></span>
+          <h4 class="title is-5 mt-4">Failure Mode Analysis</h4>
+          <p class="has-text-left">Identify and characterize key failure modes of unified sequence-level preference optimization for mixed text–speech outputs, including weak cross-modal coupling, gradient-energy imbalance, and noisy acoustic rewards.</p>
+        </div>
+      </div>
+      <div class="column is-6">
+        <div class="content has-text-centered">
+          <span class="icon is-large has-text-info"><i class="fas fa-cogs fa-3x"></i></span>
+          <h4 class="title is-5 mt-4">Adaptive Hybrid Training</h4>
+          <p class="has-text-left">A single-stage adaptive hybrid post-training scheme that applies preference optimization to text tokens while anchoring speech tokens with SFT, coupled with a rollout-reliability gating mechanism.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Method Overview -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered section-title">Method</h2>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <figure class="image">
+          <img src="./static/images/method.png" alt="Overview of the proposed single-stage adaptive hybrid post-training" style="border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+          <figcaption class="image-caption">Overview of the proposed single-stage adaptive hybrid post-training. SFT anchors the speech distribution while preference optimization (GRPO) refines semantic behavior on text tokens. A lightweight gating mechanism dynamically adjusts the SFT/RL mixture based on rollout quality.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="content has-text-justified" style="margin-top: 30px;">
+      <p>Our dynamic hybrid post-training objective combines SFT and GRPO in a single loop:</p>
+      <div class="overview-box" style="text-align:center; font-size:1.1em;">
+        <strong>L<sub>hybrid</sub>(θ) = (1 − λ<sub>t</sub>) · L<sub>SFT</sub>(θ) + λ<sub>t</sub> · L<sup>(T)</sup><sub>GRPO</sub>(θ)</strong>
+      </div>
+      <p>where L<sup>(T)</sup><sub>GRPO</sub> restricts preference gradients to <strong>text tokens only</strong>, and λ<sub>t</sub> is dynamically gated by two signals:</p>
+      <ul>
+        <li><strong>Direction gate</strong> g<sub>t</sub>(R): activates when at least one rollout exceeds acceptable quality (R<sub>max</sub> > 3)</li>
+        <li><strong>Information gate</strong> g<sub>t</sub>(V): activates when rollout rewards are well-separated (high normalized variance)</li>
+      </ul>
+      <p>An EMA smoothing (α = 0.9) stabilizes the weight across steps, and a minimum SFT fraction (1 − λ<sub>max</sub> = 0.2) is always retained as a safety anchor against acoustic drift.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{chen2026wavalign,
+  title={WavAlign: Enhancing Intelligence and Expressiveness in Spoken Dialogue Models via Adaptive Hybrid Post-Training},
+  author={Chen, Yifu and Ji, Shengpeng and Chen, Qian and Liang, Tianle and Li, Yangzhuo and Wang, Ziqing and Wang, Wen and Lu, Jingyu and Wang, Haoxiao and Pu, Xueyi and Zhuo, Fan and Zhao, Zhou},
+  booktitle={Proceedings of ACL},
+  year={2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>This website template is borrowed from <a href="https://nerfies.github.io">Nerfies</a>.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
